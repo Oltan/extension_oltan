@@ -1,0 +1,34 @@
+{
+  "name": "@sirket/openchamber-models",
+  "version": "1.0.0",
+  "description": "OpenChamber ve opencode 2.x için şirket LLM gateway plugin'i: chat modellerini her açılışta otomatik ekler.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "openchamber-models": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "openchamber",
+    "opencode",
+    "opencode-plugin",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://NEXUS_ADRESI/repository/npm-hosted/"
+  },
+  "license": "UNLICENSED"
+}

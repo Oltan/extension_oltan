@@ -1,0 +1,23 @@
+{
+  "name": "@sirket/opencode-models",
+  "version": "1.1.0",
+  "description": "opencode 1.x için şirket LLM gateway plugin'i: chat modellerini her açılışta otomatik ekler.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./server": "./dist/index.js"
+  },
+  "bin": {
+    "opencode-models": "dist/cli.js"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["opencode", "opencode-plugin", "llm"],
+  "engines": { "node": ">=18" },
+  "publishConfig": { "registry": "https://NEXUS_ADRESI/repository/npm-hosted/" },
+  "license": "UNLICENSED"
+}

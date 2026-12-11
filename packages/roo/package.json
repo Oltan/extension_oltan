@@ -1,0 +1,28 @@
+{
+  "name": "@sirket/roo-models",
+  "version": "1.0.0",
+  "description": "Roo Code (VS Code) için şirket LLM gateway profili.",
+  "type": "module",
+  "bin": {
+    "roo-models": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "claude-code",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://NEXUS_ADRESI/repository/npm-hosted/"
+  },
+  "license": "UNLICENSED"
+}

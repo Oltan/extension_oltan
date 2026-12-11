@@ -1,0 +1,28 @@
+{
+  "name": "@sirket/cline-models",
+  "version": "1.0.0",
+  "description": "Cline (VS Code ve CLI) için şirket LLM gateway ayarı ve model listesi.",
+  "type": "module",
+  "bin": {
+    "cline-models": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "claude-code",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://NEXUS_ADRESI/repository/npm-hosted/"
+  },
+  "license": "UNLICENSED"
+}

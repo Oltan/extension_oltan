@@ -1,50 +1,22 @@
 {
-  "name": "@sirket/opencode-models",
-  "version": "1.0.0",
-  "description": "opencode plugin'i: şirket LLM gateway'indeki chat/completions modellerini her açılışta otomatik ekler",
+  "name": "sirket-ai-models",
+  "private": true,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./server": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "bin": {
-    "opencode-models": "./dist/cli.js"
-  },
-  "files": [
-    "dist",
-    "README.md"
+  "workspaces": [
+    "packages/*"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test test/unit.test.mjs",
-    "prepublishOnly": "npm test"
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run typecheck && node scripts/test.mjs && npm run build"
   },
-  "keywords": [
-    "opencode",
-    "opencode-plugin",
-    "llm"
-  ],
-  "engines": {
-    "node": ">=18"
-  },
-  "publishConfig": {
-    "registry": "https://NEXUS_ADRESI/repository/npm-hosted/"
-  },
-  "license": "UNLICENSED",
-  "private": false,
   "devDependencies": {
     "@opencode-ai/plugin": "1.19.6",
     "@types/node": "^22.10.0",
-    "typescript": "^5.7.0"
+    "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.4.2",
+    "typescript": "^5.7.0",
+    "yaml": "^2.8.0"
   }
 }
